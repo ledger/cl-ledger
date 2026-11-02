@@ -148,7 +148,9 @@
     (#\( . ,#'(lambda (in line journal)
 		(declare (ignore journal))
 		(if *allow-embedded-lisp*
-		    (let ((begin-pos (file-position in)) end-pos lines)
+		    (let ((begin-pos (file-position in))
+                          (lines 1)
+                          end-pos)
 		      (eval (read-preserving-whitespace in))
 		      (setf end-pos (file-position in))
 		      (file-position in begin-pos)
